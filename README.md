@@ -1,97 +1,18 @@
-# VerifIP TypeScript/JavaScript SDK
+# DEPRECATED: this SDK is retired
 
-Official TypeScript SDK for the [VerifIP](https://verifip.com) IP fraud risk scoring API.
+The VerifIP language SDKs were retired on **2026-09-25** and receive no
+further releases or fixes. The last version is 0.2.0. It keeps working, but
+it will not learn new response fields.
 
-## Installation
+**Use the HTTPS API directly.** It is one header and one JSON request:
 
 ```bash
-npm install verifip
+curl -H "Authorization: Bearer vip_your_api_key"   "https://verifip.hextner.com/v1/check?ip=185.220.101.1"
 ```
 
-## Quick Start
+Copy-paste examples for curl, JavaScript, Python, Go, PHP, Java and Ruby, with
+retries, timeouts and connection reuse, are in the VerifIP API guide under
+"Integrating without an SDK". For typed models, generate a client from the
+OpenAPI spec with openapi-generator.
 
-```typescript
-import { VerifIPClient } from "verifip";
-
-const client = new VerifIPClient({ apiKey: "vip_your_api_key" });
-
-const result = await client.check("185.220.101.1");
-console.log(result.fraud_score);       // 70
-console.log(result.is_tor);            // true
-console.log(result.signal_breakdown);  // { tor_exit: 25, vpn_detected: 20, ... }
-```
-
-## Methods
-
-### `check(ip: string): Promise<CheckResponse>`
-
-```typescript
-const result = await client.check("185.220.101.1");
-// result.fraud_score, result.is_tor, result.country_code, etc.
-```
-
-### `checkBatch(ips: string[]): Promise<BatchResponse>`
-
-Check up to 100 IPs. Requires Starter plan or higher.
-
-```typescript
-const batch = await client.checkBatch(["185.220.101.1", "8.8.8.8"]);
-for (const result of batch.results) {
-  console.log(`${result.ip}: ${result.fraud_score}`);
-}
-```
-
-### `health(): Promise<HealthResponse>`
-
-```typescript
-const health = await client.health();
-console.log(health.status); // "ok"
-```
-
-## Error Handling
-
-```typescript
-import { VerifIPClient, AuthenticationError, RateLimitError } from "verifip";
-
-try {
-  const result = await client.check("1.2.3.4");
-} catch (e) {
-  if (e instanceof AuthenticationError) {
-    console.log("Invalid API key");
-  } else if (e instanceof RateLimitError) {
-    console.log(`Retry after ${e.retryAfter} seconds`);
-  }
-}
-```
-
-## Configuration
-
-```typescript
-const client = new VerifIPClient({
-  apiKey: "vip_your_key",       // required
-  baseUrl: "https://api.verifip.com", // default
-  timeout: 30000,                // ms, default 30000
-  maxRetries: 3,                 // retries on 429/5xx, default 3
-});
-```
-
-## Rate Limits
-
-```typescript
-await client.check("8.8.8.8");
-if (client.rateLimit) {
-  console.log(`${client.rateLimit.remaining}/${client.rateLimit.limit} left`);
-}
-```
-
-## Requirements
-
-- Node.js 18+ (uses built-in `fetch`)
-- Zero runtime dependencies
-
-## Links
-
-- [API Documentation](https://verifip.com/docs)
-- [GitHub](https://github.com/qubit-hq/verifip-node)
-- [npm](https://www.npmjs.com/package/verifip)
-- [Changelog](https://github.com/qubit-hq/verifip-node/releases)
+This repository is archived and read-only.
